@@ -14,19 +14,19 @@
 
 ## Phase 2 — Functional Desktop Shell
 
-### Phase 2A — Interactive Shell (Implemented / PR Open)
+### Phase 2A — Interactive Shell (Complete)
 - [x] `.desktop` application discovery (`GAppInfo`) and keyboard-first Spotlight Application Launcher (`Layer::Overlay`, `Alt+Space`).
 - [x] Foreign toplevel window tracking (`zwlr_foreign_toplevel_manager_v1`) wired into live Top Panel focus title and Dock running indicators / click-to-focus.
 - [x] Desktop layer with optional `wallpaper_path` image support, starter widgets (`Clock`, `Calendar`, `SystemMonitor`), and Desktop Edit Mode.
 - [x] Typed `MavericksConfig` TOML loading (`$XDG_CONFIG_HOME/mavericks/config.toml`) and Phase 2 `mavericks-ipc` system/notification contracts.
 
-### Phase 2B — System Services, Control Centre & Notifications (Next)
-- Control Centre popover wired via `zbus` (D-Bus) to NetworkManager, PipeWire, BlueZ, UPower, and `systemd-logind`.
-- `org.freedesktop.Notifications` daemon and Notification Centre popover.
-- Multi-monitor output discovery and per-output panel/dock/desktop placement.
+### Phase 2B — System Services, Control Centre & Notifications (Implemented / PR Open)
+- [x] Control Centre overlay wired via background `zbus` + PipeWire (`wpctl`) service to NetworkManager, PipeWire, BlueZ, UPower, `systemd-logind`, and Do Not Disturb.
+- [x] `org.freedesktop.Notifications` D-Bus daemon (with nested `dev.mavericks.Notifications` fallback), auto-dismissing toast overlay, and Notification Centre drawer.
+- [x] Multi-monitor output discovery (`gdk::Display::monitors()`) and dynamic per-output desktop/panel placement on hotplug.
 - **Exit criterion:** Usable everyday desktop shell on `labwc`.
 
-## Phase 3 — Session & Compositor Architecture (Technical Spike + Core Compositor)
+## Phase 3 — Session & Compositor Architecture (Next — Technical Spike + Core Compositor)
 - Smithay compositor proof of concept (`mavericks-compositor`) implementing floating WM, `xdg-shell`, `wlr-layer-shell`, and `ext-session-lock-v1`.
 - Restricted PAM auth helper + greeter prototype (`mavericks-session`).
 - Option A handoff hardware measurement spike in Fedora QEMU/KVM VM (auth-to-first-frame latency, blank/modeset flash, input routing, suspend/resume, hotplug).
