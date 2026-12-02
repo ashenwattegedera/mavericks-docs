@@ -13,10 +13,17 @@
 - **Exit criterion:** Shell runs independently inside nested `labwc` on Fedora 45 with documented Wayland protocol capabilities.
 
 ## Phase 2 — Functional Desktop Shell
-- `.desktop` application discovery (`GAppInfo`) and keyboard-first Application Launcher.
-- Foreign toplevel window tracking (`zwlr_foreign_toplevel_manager_v1`) and workspace indicator.
-- Desktop layer with wallpaper rendering, starter widgets (Clock, Calendar, System Monitor), and Edit Mode.
-- Control Centre (NetworkManager, PipeWire, BlueZ, UPower, `systemd-logind` via D-Bus) and `org.freedesktop.Notifications` daemon.
+
+### Phase 2A — Interactive Shell (Implemented / PR Open)
+- [x] `.desktop` application discovery (`GAppInfo`) and keyboard-first Spotlight Application Launcher (`Layer::Overlay`, `Alt+Space`).
+- [x] Foreign toplevel window tracking (`zwlr_foreign_toplevel_manager_v1`) wired into live Top Panel focus title and Dock running indicators / click-to-focus.
+- [x] Desktop layer with optional `wallpaper_path` image support, starter widgets (`Clock`, `Calendar`, `SystemMonitor`), and Desktop Edit Mode.
+- [x] Typed `MavericksConfig` TOML loading (`$XDG_CONFIG_HOME/mavericks/config.toml`) and Phase 2 `mavericks-ipc` system/notification contracts.
+
+### Phase 2B — System Services, Control Centre & Notifications (Next)
+- Control Centre popover wired via `zbus` (D-Bus) to NetworkManager, PipeWire, BlueZ, UPower, and `systemd-logind`.
+- `org.freedesktop.Notifications` daemon and Notification Centre popover.
+- Multi-monitor output discovery and per-output panel/dock/desktop placement.
 - **Exit criterion:** Usable everyday desktop shell on `labwc`.
 
 ## Phase 3 — Session & Compositor Architecture (Technical Spike + Core Compositor)
