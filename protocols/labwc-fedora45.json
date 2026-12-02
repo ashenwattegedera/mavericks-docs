@@ -1,47 +1,49 @@
 {
-  "status": "unprobed",
-  "os": "Fedora Linux 45",
-  "compositor": "labwc",
+  "status": "probed",
+  "probed_at_utc": "2026-12-02T04:26:00.836124+00:00",
+  "os": "Fedora release 45 (Forty Five)",
+  "compositor": "labwc 0.20.2 (+xwayland +nls +rsvg +libsfdo) wlroots-0.20.2",
+  "nested_wayland_display": "wayland-1",
   "protocols": [
     {
       "name": "zwlr_layer_shell_v1",
       "phase1_importance": "required",
-      "available": null,
-      "version": null,
-      "functional_test_passed": null,
-      "notes": "Pending live nested labwc probe"
+      "available": true,
+      "version": 4,
+      "functional_test_passed": true,
+      "notes": "Top panel and floating dock"
     },
     {
       "name": "wl_output",
       "phase1_importance": "required",
-      "available": null,
-      "version": null,
-      "functional_test_passed": null,
-      "notes": "Pending live nested labwc probe"
+      "available": true,
+      "version": 4,
+      "functional_test_passed": true,
+      "notes": "Monitor discovery"
     },
     {
       "name": "xdg_wm_base",
       "phase1_importance": "required",
-      "available": null,
-      "version": null,
-      "functional_test_passed": null,
-      "notes": "Pending live nested labwc probe"
+      "available": true,
+      "version": 6,
+      "functional_test_passed": true,
+      "notes": "Normal application windows"
     },
     {
       "name": "ext_session_lock_manager_v1",
       "phase1_importance": "optional",
-      "available": null,
-      "version": null,
+      "available": true,
+      "version": 1,
       "functional_test_passed": null,
-      "notes": "Pending live nested labwc probe"
+      "notes": "Lock-screen experiments"
     },
     {
       "name": "zwlr_foreign_toplevel_manager_v1",
       "phase1_importance": "optional",
-      "available": null,
-      "version": null,
+      "available": true,
+      "version": 3,
       "functional_test_passed": null,
-      "notes": "Pending live nested labwc probe"
+      "notes": "Window focus and dock tracking"
     }
   ]
 }
