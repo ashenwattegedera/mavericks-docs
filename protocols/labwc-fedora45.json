@@ -1,0 +1,47 @@
+{
+  "status": "unprobed",
+  "os": "Fedora Linux 45",
+  "compositor": "labwc",
+  "protocols": [
+    {
+      "name": "zwlr_layer_shell_v1",
+      "phase1_importance": "required",
+      "available": null,
+      "version": null,
+      "functional_test_passed": null,
+      "notes": "Pending live nested labwc probe"
+    },
+    {
+      "name": "wl_output",
+      "phase1_importance": "required",
+      "available": null,
+      "version": null,
+      "functional_test_passed": null,
+      "notes": "Pending live nested labwc probe"
+    },
+    {
+      "name": "xdg_wm_base",
+      "phase1_importance": "required",
+      "available": null,
+      "version": null,
+      "functional_test_passed": null,
+      "notes": "Pending live nested labwc probe"
+    },
+    {
+      "name": "ext_session_lock_manager_v1",
+      "phase1_importance": "optional",
+      "available": null,
+      "version": null,
+      "functional_test_passed": null,
+      "notes": "Pending live nested labwc probe"
+    },
+    {
+      "name": "zwlr_foreign_toplevel_manager_v1",
+      "phase1_importance": "optional",
+      "available": null,
+      "version": null,
+      "functional_test_passed": null,
+      "notes": "Pending live nested labwc probe"
+    }
+  ]
+}
