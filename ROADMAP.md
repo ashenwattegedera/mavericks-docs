@@ -1,13 +1,15 @@
 # Mavericks Implementation Roadmap
 
-## Phase 1 — Shell Laboratory (Current)
-- Set up nested `labwc` development harness (`start-lab.sh`, `stop-lab.sh`, `probe-protocols.sh`, `run-shell.sh`).
-- Build toolkit-independent `mavericks-core` crates (`mavericks-design`, `mavericks-motion`, `mavericks-ipc`, `mavericks-config`).
-- Build `mavericks-shell` vertical slice:
+## Phase 1 — Shell Laboratory (Polishing / Ready for Phase 2)
+- [x] Set up nested `labwc` development harness (`start-lab.sh`, `stop-lab.sh`, `probe-protocols.sh`, `run-shell.sh`).
+- [x] Probe live Fedora 45 `labwc 0.20.2` Wayland globals (`zwlr_layer_shell_v1` v4, `wl_output` v4, `xdg_wm_base` v6, `ext_session_lock_manager_v1` v1, `zwlr_foreign_toplevel_manager_v1` v3).
+- [x] Build toolkit-independent `mavericks-core` crates (`mavericks-design`, `mavericks-motion`, `mavericks-ipc`, `mavericks-config`).
+- [x] Build `mavericks-shell` vertical slice:
   1. Layer-shell smoke test & translucent Top Panel (`exclusive_zone` > 0).
-  2. Floating Dock (`exclusive_zone` = 0, bottom margin, static icons).
-  3. Frame-clock analytical spring hover magnification on the dock.
-  4. `test-app` floating window to validate stacking, focus, and shell restarts without restarting `labwc`.
+  2. Floating Dock (`exclusive_zone` = 0, bottom margin).
+  3. Frame-clock analytical spring hover magnification with pointer-distance neighbor falloff.
+  4. `Layer::Background` desktop wallpaper surface underneath panel and dock.
+  5. `test-app` floating window validating stacking, focus, and shell restarts without restarting `labwc`.
 - **Exit criterion:** Shell runs independently inside nested `labwc` on Fedora 45 with documented Wayland protocol capabilities.
 
 ## Phase 2 — Functional Desktop Shell
