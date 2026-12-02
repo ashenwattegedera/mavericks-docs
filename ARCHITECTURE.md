@@ -35,3 +35,9 @@ Mavericks separates **login handoff** (crossing Linux user identities) from **se
   4. Greeter compositor releases DRM/KMS & seat resources; user compositor acquires them and presents the matching wallpaper as its first frame before transitioning into the desktop shell.
 - **Session Locking (`ext-session-lock-v1`):**
   - Enforced by the running user compositor. Normal desktop surfaces remain hidden until authentication succeeds; a crashed lock client must never unlock the session.
+
+## 5. Phase 2 Shell Subsystems (`mavericks-shell`)
+
+- **Window Tracker (`window-tracker`):** Background `zwlr_foreign_toplevel_manager_v1` Wayland client emitting `WindowInfo` snapshots to `panel` (live active app title) and `dock` (running indicators, dynamic unpinned app entries, and click-to-focus activation), gracefully degrading if the protocol is absent.
+- **Spotlight Launcher (`launcher`):** `Layer::Overlay` (`KeyboardMode::Exclusive`) keyboard-first search surface backed by `GAppInfo` discovery and toggled via `dev.mavericks.Shell` `toggle-launcher` action (`Alt+Space` in nested `labwc` or panel search trigger).
+- **Desktop Widgets & Edit Mode (`desktop`):** `Layer::Background` wallpaper surface supporting gradient tokens plus optional `wallpaper_path` images, hosting modular `DesktopWidget` cards (`Clock`, `Calendar`, `SystemMonitor`) with a live Edit Mode (`toggle-edit-mode`) for toggling and reordering widgets.
