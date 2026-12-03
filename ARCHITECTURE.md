@@ -44,3 +44,10 @@ Mavericks separates **login handoff** (crossing Linux user identities) from **se
 - **Control Centre (`control-centre`):** `Layer::Overlay` Quick Settings surface backed by a dedicated background `zbus` / PipeWire (`wpctl`) worker thread integrating NetworkManager (Wi-Fi), BlueZ (Bluetooth), UPower (Battery), PipeWire audio, `systemd-logind` (Lock/Suspend), and Do Not Disturb without blocking GTK.
 - **Notifications (`notifications`):** Session D-Bus `org.freedesktop.Notifications` server (falling back cleanly to `dev.mavericks.Notifications` when nested inside host GNOME), driving an auto-dismissing toast overlay and chronological Notification Centre drawer with unread badge sync.
 - **Multi-Monitor Lifecycle (`shell-runtime`):** Subscribes to `gdk::Display::monitors()` (`items-changed`) to dynamically create, bind (`LayerShell::set_monitor`), and tear down per-output `desktop` and `panel` surfaces across monitor hotplugging.
+
+## 6. Session & Authentication Boundaries (`mavericks-session`)
+
+- **Privilege-Separated PAM Helper (`mavericks-auth`):** Only the `mavericks-auth` helper binary links `libpam`; GTK UI binaries (`mavericks-lock`, `mavericks-greeter`) never link `libpam` and communicate over piped `stdin`/`stdout` JSON (`AuthRequest` / `AuthResponse`) restricted to an allowlist of PAM services (`system-auth`, `login`, `password-auth`).
+- **Session Lifecycle Broker (`mavericks-session-broker`):** Enforces `DesktopState` transitions (blocking direct `Login -> Desktop` or `Locked -> Desktop` jumps) and reads/writes presentation-only `HandoffState` v1 (`0600` in `$XDG_RUNTIME_DIR/mavericks/handoff.json`).
+- **Lock Screen (`mavericks-lock`):** Uses `ext-session-lock-v1` via `gtk4-session-lock` with unrealized per-monitor lock surfaces, spring shake feedback on failed auth, and compositor-enforced unlocking only after PAM verification succeeds.
+- **Login Greeter (`mavericks-greeter`):** Shares the same wallpaper, clock, and design tokens as `mavericks-lock`, writes `HandoffState` v1 on sign-in, and exits cleanly so the Option A user compositor can acquire the display.
