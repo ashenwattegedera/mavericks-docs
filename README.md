@@ -12,7 +12,7 @@ The `Mavericks/` workspace root is a plain directory containing independent sibl
 | `mavericks-core` | Toolkit-independent shared Rust libraries (`design`, `motion`, `ipc`, `config`) | Active |
 | `mavericks-shell` | GTK4/libadwaita Wayland shell and nested `labwc` development laboratory | Active |
 | `mavericks-session` | Greeter, lock screen (`ext-session-lock-v1`), PAM auth helper, Option A broker | Active (Phase 3A) |
-| `mavericks-compositor` | Smithay Wayland compositor, floating WM, backdrop blur, window animations | Planned (Phase 3) |
+| `mavericks-compositor` | Smithay Wayland compositor, floating WM, backdrop blur, window animations | Active (Phase 3B) |
 | `mavericks-packaging` | Fedora RPM specs, session entries, and QEMU/KVM boot tests | Planned (Phase 5) |
 
 ## Contents
