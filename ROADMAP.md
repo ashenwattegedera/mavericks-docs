@@ -34,12 +34,12 @@
 - [x] Secure `ext-session-lock-v1` GTK4 lock screen (`mavericks-lock`) with per-monitor surfaces and spring shake feedback.
 - [x] Login greeter UI (`mavericks-greeter`) sharing lock/shell visual tokens and writing presentation-only `HandoffState`.
 
-### Phase 3B — Smithay Compositor & Option A Hardware Spike (`mavericks-compositor`, Next)
-- Smithay `0.7` compositor proof of concept (`mavericks-compositor`) implementing floating WM, `xdg-shell`, `wlr-layer-shell`, and `ext-session-lock-v1`.
-- Option A handoff hardware measurement spike in Fedora QEMU/KVM VM (auth-to-first-frame latency, blank/modeset flash, input routing, suspend/resume, hotplug).
+### Phase 3B — Smithay Compositor & Option A Hardware Spike (`mavericks-compositor`, Implemented / PR Open)
+- [x] Smithay `0.7` compositor proof of concept (`mavericks-compositor`) implementing floating WM (`mavericks-wm`), `xdg-shell`, `wlr-layer-shell`, and strict `ext-session-lock-v1` isolation.
+- [x] Option A frame-1 backdrop continuity (`OptionABackdrop` via `HandoffState` v1), `--probe-drm` sysfs/KMS readiness probe, and `--record-handoff-spike` `HandoffMetrics` harness (`scripts/run-option-a-spike.sh`).
 - **Exit criterion:** Validated Option A handoff metrics and secure lock-screen behavior on Smithay.
 
-## Phase 4 — Native Compositor Integration & Signature Features
+## Phase 4 — Native Compositor Integration & Signature Features (Next)
 - Move `mavericks-shell` onto `mavericks-compositor` via versioned shell-compositor IPC.
 - Compositor-owned backdrop blur shader for panel, dock, and popovers.
 - Mission Control workspace overview with live window previews and spring window/workspace animations.
