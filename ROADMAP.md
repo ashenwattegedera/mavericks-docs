@@ -26,9 +26,16 @@
 - [x] Multi-monitor output discovery (`gdk::Display::monitors()`) and dynamic per-output desktop/panel placement on hotplug.
 - **Exit criterion:** Usable everyday desktop shell on `labwc`.
 
-## Phase 3 — Session & Compositor Architecture (Next — Technical Spike + Core Compositor)
-- Smithay compositor proof of concept (`mavericks-compositor`) implementing floating WM, `xdg-shell`, `wlr-layer-shell`, and `ext-session-lock-v1`.
-- Restricted PAM auth helper + greeter prototype (`mavericks-session`).
+## Phase 3 — Session & Compositor Architecture
+
+### Phase 3A — Session, PAM Auth, Lock Screen & Greeter (`mavericks-session`, Implemented / PR Open)
+- [x] Privilege-separated `libpam` authentication helper (`mavericks-auth`) and subprocess client (`stdin`/`stdout` JSON; zero `libpam` linkage in GTK binaries).
+- [x] Explicit `DesktopState` security state machine and Option A `HandoffState` v1 store (`mavericks-session-broker`).
+- [x] Secure `ext-session-lock-v1` GTK4 lock screen (`mavericks-lock`) with per-monitor surfaces and spring shake feedback.
+- [x] Login greeter UI (`mavericks-greeter`) sharing lock/shell visual tokens and writing presentation-only `HandoffState`.
+
+### Phase 3B — Smithay Compositor & Option A Hardware Spike (`mavericks-compositor`, Next)
+- Smithay `0.7` compositor proof of concept (`mavericks-compositor`) implementing floating WM, `xdg-shell`, `wlr-layer-shell`, and `ext-session-lock-v1`.
 - Option A handoff hardware measurement spike in Fedora QEMU/KVM VM (auth-to-first-frame latency, blank/modeset flash, input routing, suspend/resume, hotplug).
 - **Exit criterion:** Validated Option A handoff metrics and secure lock-screen behavior on Smithay.
 
